@@ -1,1 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGCSE Mastery – Free Topical Past Papers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
 
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">IGCSE<span>Mastery</span></div>
+      <div class="nav-links">
+        <a href="#">Subjects</a>
+        <a href="#">How it works</a>
+        <span class="nav-badge">100% Free</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-chip">✦ Built for CAIE IGCSE students</div>
+      <h1>Topical Past Papers,<br /><em>sorted by topic</em></h1>
+      <p>Select your subject and topics, pick your years — download a ready-made topical PDF instantly. No sign-up. Always free.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span id="stat-q">2,400+</span><label>Questions</label></div>
+      <div class="hstat"><span>8</span><label>Subjects</label></div>
+      <div class="hstat"><span>2010–2025</span><label>Years covered</label></div>
+      <div class="hstat"><span>Free</span><label>Forever</label></div>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main class="app">
+
+    <!-- STEP 1: Subject -->
+    <div class="step-card">
+      <div class="step-label"><span>1</span> Choose subject</div>
+      <div class="subject-grid" id="subject-grid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- STEP 2: Filters -->
+    <div class="step-card" id="step-filters" style="display:none">
+      <div class="step-label"><span>2</span> Filters</div>
+      <div class="filters-row">
+        <div class="filter-group">
+          <label>Paper</label>
+          <div class="check-group" id="paper-checks"></div>
+        </div>
+        <div class="filter-group">
+          <label>Years</label>
+          <div class="year-range">
+            <select id="year-from"></select>
+            <span>to</span>
+            <select id="year-to"></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Topics -->
+    <div class="step-card" id="step-topics" style="display:none">
+      <div class="step-label-row">
+        <div class="step-label"><span>3</span> Select topics</div>
+        <div class="topic-actions">
+          <button class="link-btn" onclick="selectAllTopics()">Select all</button>
+          <button class="link-btn" onclick="clearTopics()">Clear</button>
+        </div>
+      </div>
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+
+    <!-- STEP 4: Generate -->
+    <div class="step-card generate-card" id="step-generate" style="display:none">
+      <div class="step-label"><span>4</span> Generate your topical</div>
+      <div class="generate-summary" id="gen-summary"></div>
+      <div class="generate-btns">
+        <button class="btn-primary" id="gen-btn" onclick="generatePDF()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Download PDF
+        </button>
+        <button class="btn-outline" onclick="previewQuestions()">Preview questions</button>
+      </div>
+      <div class="progress-bar" id="progress-bar" style="display:none">
+        <div class="progress-fill" id="progress-fill"></div>
+        <span id="progress-label">Building PDF…</span>
+      </div>
+    </div>
+
+    <!-- PREVIEW PANEL -->
+    <div id="preview-panel" style="display:none">
+      <div class="preview-header">
+        <h2 id="preview-title">Questions Preview</h2>
+        <span class="q-count-badge" id="preview-count"></span>
+      </div>
+      <div id="preview-list"></div>
+    </div>
+
+  </main>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <h2>How it works</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">01</div>
+        <h3>Pick your subject & topics</h3>
+        <p>Choose from Chemistry, Biology, Physics, Maths and more. Select only the topics you need to revise.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">02</div>
+        <h3>Filter by year and paper</h3>
+        <p>Choose the year range and paper type. We cover CAIE papers from 2010 to 2025 across all sessions.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">03</div>
+        <h3>Download your topical PDF</h3>
+        <p>A clean PDF with all matching questions is generated instantly in your browser. No account needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="logo">IGCSE<span>Mastery</span></div>
+      <p>Free topical past papers for CAIE IGCSE students worldwide.</p>
+      <p class="footer-note">Questions sourced from publicly available CAIE past papers. This site is not affiliated with Cambridge Assessment International Education.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
